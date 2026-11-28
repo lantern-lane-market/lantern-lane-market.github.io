@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "pearl_corner_tea"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

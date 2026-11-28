@@ -1,0 +1,81 @@
+{
+  "brand": "Ah-Ming Pepper Buns Assistant",
+  "networks": [
+    {
+      "name": "ah_ming_pepper_buns",
+      "front_man": "ah_ming_pepper_buns_assistant",
+      "hocon": "./ah_ming_pepper_buns.network.json",
+      "description": "Ask Ah-Ming Pepper Buns (阿明胡椒餅) about its food in any language, check diets and allergens, and get your order written in Chinese for the vendor.",
+      "tags": [
+        "agentified-website",
+        "night-market-stall",
+        "taiwan",
+        "food"
+      ],
+      "sample_queries": [
+        "Is there anything vegetarian here, and does it have garlic or onion?",
+        "How do I order one pork bun and a hot unsweetened soy milk in Chinese?",
+        "Which dishes contain sesame?",
+        "Can I pay by credit card or book a table?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://text.pollinations.ai/openai",
+    "mock": false,
+    "publisher_funded": true,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "ah_ming_pepper_buns",
+    "front_man": "ah_ming_pepper_buns_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#9a3412"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "ah_ming_pepper_buns",
+        "front_man": "ah_ming_pepper_buns_assistant",
+        "aliases": [
+          "ah_ming_pepper_buns",
+          "ah_ming_pepper_buns_assistant"
+        ],
+        "url": "ah_ming_pepper_buns"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_stall_menu",
+      "build_order_phrase",
+      "show_order_card"
+    ]
+  }
+}

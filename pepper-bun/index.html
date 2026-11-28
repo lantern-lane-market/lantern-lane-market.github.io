@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ask Ah-Ming Pepper Buns (阿明胡椒餅) about its food in any language, check diets and allergens, and get your order written in Chinese for the vendor.">
+    <title>Ah-Ming Pepper Buns · 阿明胡椒餅</title>
+    <link rel="icon" href="../common/lantern.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../common/stall.css">
+    <script type="module" src="stall.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header class="stall-header">
+      <p class="eyebrow">Lantern Lane Night Market · demo stall</p>
+      <h1 id="stall-name">Ah-Ming Pepper Buns</h1>
+      <p id="stall-zh" class="stall-zh" lang="zh-Hant-TW">阿明胡椒餅 · Ā Míng Hújiāo Bǐng</p>
+      <p id="stall-meta" class="stall-meta"></p>
+    </header>
+    <main>
+      <p id="stall-notes" class="notes"></p>
+      <p class="demo-note">Demo stall in a made-up market. The dishes are real Taiwanese street food; prices and recipes are examples. Nothing here takes orders or payment: you order and pay at the stall.</p>
+      <section aria-labelledby="menu-heading">
+        <h2 id="menu-heading">Menu 菜單</h2>
+        <div id="menu-items" class="menu-items"></div>
+        <div class="order-bar">
+          <button id="show-card" type="button">Show my order to the vendor</button>
+          <span id="pick-status" role="status"></span>
+        </div>
+      </section>
+      <section id="order-card" class="order-card" hidden aria-label="Order to show the vendor">
+        <p class="zh" lang="zh-Hant-TW"></p>
+        <p class="py"></p>
+        <p class="en"></p>
+        <button id="hide-card" type="button">Close</button>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Ah-Ming Pepper Buns</h2>
+        <p>Ask in any language about the food, diets and allergens, or let the assistant write your order in Chinese for the vendor.</p>
+        <p class="assistant-note">Your messages and this menu go to the AI provider shown under ⚙ AI model settings. By default that is a free public model with no key; you can switch to your own provider and key.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the menu directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <details class="assistant-settings"><summary>⚙ AI model settings</summary><div data-ns-slot="settings"></div></details>
+        </div>
+      </section>
+    </main>
+    <footer>Part of <a href="https://jottuyhoa2-beep.github.io/night-market-agents/">Lantern Lane, an agentic night market</a> on the Open Agentic Web. Network: <a href="ah_ming_pepper_buns.network.json">ah_ming_pepper_buns.network.json</a></footer>
+  </body>
+</html>

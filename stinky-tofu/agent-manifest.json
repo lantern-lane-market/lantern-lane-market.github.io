@@ -1,0 +1,81 @@
+{
+  "brand": "Lin Family Stinky Tofu Assistant",
+  "networks": [
+    {
+      "name": "lin_family_stinky_tofu",
+      "front_man": "lin_family_stinky_tofu_assistant",
+      "hocon": "./lin_family_stinky_tofu.network.json",
+      "description": "Ask Lin Family Stinky Tofu (林家臭豆腐) about its food in any language, check diets and allergens, and get your order written in Chinese for the vendor.",
+      "tags": [
+        "agentified-website",
+        "night-market-stall",
+        "taiwan",
+        "food"
+      ],
+      "sample_queries": [
+        "What exactly is stinky tofu, and is it vegan?",
+        "Show the vendor an order for two fried stinky tofu, not spicy, no pickles.",
+        "Is the mala one okay if I don't eat pork?",
+        "Can you deliver to my hotel?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://text.pollinations.ai/openai",
+    "mock": false,
+    "publisher_funded": true,
+    "byok_router": "https://openrouter.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "lin_family_stinky_tofu",
+    "front_man": "lin_family_stinky_tofu_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#365314"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "lin_family_stinky_tofu",
+        "front_man": "lin_family_stinky_tofu_assistant",
+        "aliases": [
+          "lin_family_stinky_tofu",
+          "lin_family_stinky_tofu_assistant"
+        ],
+        "url": "lin_family_stinky_tofu"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_stall_menu",
+      "build_order_phrase",
+      "show_order_card"
+    ]
+  }
+}

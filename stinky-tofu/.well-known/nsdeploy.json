@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "lin_family_stinky_tofu",
+      "front_man": "lin_family_stinky_tofu_assistant",
+      "aliases": [
+        "lin_family_stinky_tofu",
+        "lin_family_stinky_tofu_assistant"
+      ],
+      "url": "lin_family_stinky_tofu"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "ah_ming_pepper_buns",
+      "front_man": "ah_ming_pepper_buns_assistant",
+      "aliases": [
+        "ah_ming_pepper_buns",
+        "ah_ming_pepper_buns_assistant"
+      ],
+      "url": "ah_ming_pepper_buns"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

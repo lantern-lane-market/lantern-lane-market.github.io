@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pearl_corner_tea",
+      "front_man": "pearl_corner_tea_assistant",
+      "aliases": [
+        "pearl_corner_tea",
+        "pearl_corner_tea_assistant"
+      ],
+      "url": "pearl_corner_tea"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

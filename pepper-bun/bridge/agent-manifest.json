@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "ah_ming_pepper_buns"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "lin_family_stinky_tofu"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

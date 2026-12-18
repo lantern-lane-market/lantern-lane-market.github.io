@@ -21,10 +21,9 @@
     }
   ],
   "llm_router": {
-    "base_url": "https://text.pollinations.ai/openai",
+    "base_url": "https://api.otari.ai/api/v1",
     "mock": false,
-    "publisher_funded": true,
-    "byok_router": "https://openrouter.ai/api/v1"
+    "byok_router": "https://api.otari.ai/api/v1"
   },
   "allowed_peers": [],
   "peer_policy": {
